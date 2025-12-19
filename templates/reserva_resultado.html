@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultado de la Reserva - SGER</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-left">
+            <div class="logo">📅 SGER</div>
+        </div>
+        <div class="header-right">
+            {% if 'username' in session %}
+                <div class="user-info">
+                    <span>{{ session['username'] }}</span>
+                    <div class="user-avatar">{{ session['username'][0].upper() }}</div>
+                    <a href="/logout" class="btn btn-secondary btn-small">Cerrar Sesión</a>
+                </div>
+            {% else %}
+                <a href="/login" class="btn btn-primary">Iniciar Sesión</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+        <div style="max-width: 600px; margin: 0 auto; text-align: center;">
+            <!-- RESULTADO DE LA RESERVA -->
+            {% if exito %}
+                <!-- ✅ RESERVA EXITOSA -->
+                <div style="margin-bottom: 40px;">
+                    <div style="font-size: 80px; margin-bottom: 20px;">✅</div>
+                    <h1 class="page-title" style="color: var(--success-color);">¡Reserva Confirmada!</h1>
+                    <p style="font-size: 16px; color: var(--text-light); margin-bottom: 30px;">
+                        Tu reserva ha sido procesada exitosamente.
+                    </p>
+                </div>
+
+                <!-- DETALLES DE LA RESERVA -->
+                <div class="card" style="margin-bottom: 30px; text-align: left;">
+                    <h3 style="margin-bottom: 20px; font-size: 18px; font-weight: 600;">Detalles de tu Reserva</h3>
+
+                    <div class="info-item" style="margin-bottom: 15px;">
+                        <span class="info-label">Evento</span>
+                        <span class="info-value">{{ evento.nombre }}</span>
+                    </div>
+
+                    <div class="info-item" style="margin-bottom: 15px;">
+                        <span class="info-label">Cupos Restantes</span>
+                        <span class="info-value">{{ evento.cupos }}</span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Estado</span>
+                        <span class="badge badge-success">Confirmado</span>
+                    </div>
+                </div>
+
+            {% else %}
+                <!-- ❌ RESERVA FALLIDA -->
+                <div style="margin-bottom: 40px;">
+                    <div style="font-size: 80px; margin-bottom: 20px;">❌</div>
+                    <h1 class="page-title" style="color: var(--danger-color);">Reserva No Disponible</h1>
+                    <p style="font-size: 16px; color: var(--text-light); margin-bottom: 30px;">
+                        {{ mensaje }}
+                    </p>
+                </div>
+
+                <!-- INFORMACIÓN DEL EVENTO -->
+                <div class="card" style="margin-bottom: 30px; text-align: left;">
+                    <h3 style="margin-bottom: 20px; font-size: 18px; font-weight: 600;">Información del Evento</h3>
+
+                    <div class="info-item" style="margin-bottom: 15px;">
+                        <span class="info-label">Evento</span>
+                        <span class="info-value">{{ evento.nombre }}</span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Estado</span>
+                        <span class="badge badge-danger">Agotado</span>
+                    </div>
+                </div>
+            {% endif %}
+
+            <!-- BOTONES DE ACCIÓN -->
+            <div style="display: flex; gap: 10px; flex-direction: column;">
+                <a href="/eventos" class="btn btn-primary btn-block">
+                    ← Volver a Eventos
+                </a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

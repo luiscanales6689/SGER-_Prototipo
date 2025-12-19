@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - SGER</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <!-- CONTENEDOR DE LOGIN -->
+    <div class="login-container">
+        <div class="login-card">
+            <!-- LOGO Y TÍTULO -->
+            <div style="text-align: center; margin-bottom: 30px;">
+                <div style="font-size: 48px; margin-bottom: 15px;">📅</div>
+                <h1 class="login-title">SGER</h1>
+                <p style="color: var(--text-light); font-size: 14px;">
+                    Sistema de Gestión de Eventos y Reservas
+                </p>
+            </div>
+
+            <!-- MENSAJE DE ERROR (si existe) -->
+            {% if error %}
+                <div class="alert alert-error" style="margin-bottom: 20px;">
+                    <span>⚠️</span>
+                    <span>{{ error }}</span>
+                </div>
+            {% endif %}
+
+            <!-- FORMULARIO DE LOGIN -->
+            <form method="POST" class="login-form">
+                <!-- Usuario -->
+                <div class="form-group">
+                    <label for="username">Usuario</label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        name="username" 
+                        placeholder="Ingresa tu usuario"
+                        required
+                        autofocus
+                    >
+                </div>
+
+                <!-- Contraseña (simulada) -->
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        placeholder="Ingresa tu contraseña"
+                    >
+                    <small style="color: var(--text-light); margin-top: 5px; display: block;">
+                        💡 Prueba: <strong>admin</strong> o <strong>cliente</strong>
+                    </small>
+                </div>
+
+                <!-- Botón de Envío -->
+                <button type="submit" class="btn btn-primary btn-block" style="margin-top: 20px;">
+                    Iniciar Sesión
+                </button>
+            </form>
+
+            <!-- ENLACE A EVENTOS SIN LOGIN -->
+            <div style="text-align: center; margin-top: 20px;">
+                <p style="color: var(--text-light); font-size: 14px; margin-bottom: 10px;">
+                    ¿Prefieres continuar sin iniciar sesión?
+                </p>
+                <a href="/eventos" class="btn btn-secondary btn-block">
+                    Ver Eventos como Invitado
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
